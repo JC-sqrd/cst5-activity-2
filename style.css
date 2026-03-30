@@ -1,19 +1,197 @@
-#profile-card {
-    width: 300px;
+.sts-card {
+    position: relative;
+    width: 350px;
+    height: 500px;
+    background-image: url('./images/sts-card-base.png');
+    background-size: 160% 120%;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: white;
+    font-family: 'Kreon', serif; 
+
+
+    animation: float 4s ease-in-out infinite;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.8));
+    cursor: pointer;
+    transition: transform 0.2s ease, filter 0.2s ease;
 }
 
-#profile-card-container {
-    background-color: black;
+.sts-card:hover {
+    transform: scale(1.05);
+    filter: drop-shadow(0 0 15px rgba(255, 215, 0, 0.5));
+}
+
+
+@keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+    100% { transform: translateY(0px); }
+}
+
+.energy-icon {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    width: 60px;
+    z-index: 10;
+}
+
+.energy-value {
+    position: absolute;
+    top: 10px;
+    left: 18px;
+    font-size: 24px;
+    font-weight: bold;
+    z-index: 11;
+    text-shadow: 2px 2px #000;
+}
+
+.name-banner-container {
+    position: absolute;
+    top: 0px;
     width: 100%;
-    padding: 10px;
+    size: 100% 100%;
+    text-align: center;
+    align-items: center;
+    display: grid;
+    place-items: center;
 }
 
-#profile-info-container {
-    background-color: blue;
+.banner-art {
+    grid-area:  1/1;
+    top: -50px;
+    width: 175%; 
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
-#profile-img-container {
-    background-color: black;
-    width: 300px;
-    height: 200px;
+.card-name {
+    grid-area: 1/1;
+    position: absolute;  
+    top: 20px;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    line-height: 1;
+    padding-top: 25px;   
+    font-size: 1.1rem;
+    text-shadow: 2px 2px #000;
+}
+
+
+.portrait-container {
+    position: absolute;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 180px;
+}
+
+.character-art {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    clip-path: ellipse(34% 30% at 50% 50%);
+    
+    transform: scale(1.5) translateY(0%) translateX(0%);
+    
+    transition: transform 0.3s ease;
+}
+
+.art-border {
+    position: absolute;
+    top: -30px;
+    left: 0;
+    width: 200%;
+    height: 200%;
+    left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none; 
+}
+
+
+.card-description {
+    position: absolute;
+    bottom: 40px;
+    width: 80%;
+    left: 10%;
+    text-align: center;
+    font-size: 0.9rem;
+    line-height: 1.2;
+}
+
+.skills {
+    list-style: none;
+    padding: 0;
+    color: #efc851; 
+    font-weight: bold;
+}
+
+.game-title {
+    font-size: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    margin: 40px 0;
+    color: #ff4141; 
+    text-shadow: 
+        3px 3px 0px #000,
+        0 0 20px rgba(255, 0, 0, 0.4);
+    font-family: 'Georgia', serif;
+    border-bottom: 2px solid #555;
+    padding-bottom: 10px;
+}
+
+.spire-container {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 50px;
+}
+
+.spire-footer {
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.6);
+    border-top: 1px solid #444;
+    text-align: center;
+    font-style: italic;
+    font-size: 0.9rem;
+    color: #888;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    
+    background-image: url('./images/sts-lvl2-background.png');
+    background-size: cover;        
+    background-position: center;  
+    background-attachment: fixed; 
+    background-repeat: no-repeat;
+    background-color: #1a1a1a;    
+
+    color: #f0ebe0;
+    font-family: 'Kreon', serif;
+    overflow-x: hidden;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.4); 
+    z-index: -1; 
+    pointer-events: none;
 }
